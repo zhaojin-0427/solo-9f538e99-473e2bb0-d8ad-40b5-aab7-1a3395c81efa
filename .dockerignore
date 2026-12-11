@@ -1,0 +1,16 @@
+# Build context exclusions
+.git/
+**__pycache__/
+*.pyc
+*.pyo
+tests/
+tools/
+docs/
+check-output/
+*.log
+
+# Media is provided through the read-only compose bind mount, not the image.
+recordings/*.ogg
+recordings/*.opus
+recordings/*.json
+recordings/*.wav

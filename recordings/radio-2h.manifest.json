@@ -1,0 +1,35 @@
+{
+  "file": "radio-2h.ogg",
+  "duration_seconds": 7200.0,
+  "pre_skip": 312,
+  "granule_total": 345600000,
+  "frame_switch": {
+    "at_seconds": 3600.0,
+    "byte_offset": 14982984,
+    "from_frame_ms": 20,
+    "to_frame_ms": 60
+  },
+  "bad_pages": [
+    {
+      "offset": 4469573,
+      "type": "crc_payload_corruption",
+      "page_sequence": 542,
+      "granule": 51645120,
+      "injected_at_byte": 4469707
+    },
+    {
+      "offset": 16739496,
+      "type": "crc_field_corruption",
+      "page_sequence": 2027,
+      "granule": 214597440
+    },
+    {
+      "offset": 22271688,
+      "type": "truncated_page",
+      "page_sequence": 2701,
+      "granule_declared": 345600000,
+      "file_cut_at": 22271745
+    }
+  ],
+  "notes": "Offsets are absolute byte offsets of the OggS page start and are the values the API must return in 422 responses."
+}

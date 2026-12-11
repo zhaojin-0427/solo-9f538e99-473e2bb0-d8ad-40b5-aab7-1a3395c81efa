@@ -1,0 +1,12 @@
+{
+  "file": "radio-2h-clean.ogg",
+  "duration_seconds": 7200.0,
+  "pre_skip": 312,
+  "frame_switch": {
+    "at_seconds": 3600.0,
+    "byte_offset": 14982984,
+    "from_frame_ms": 20,
+    "to_frame_ms": 60
+  },
+  "bad_pages": []
+}

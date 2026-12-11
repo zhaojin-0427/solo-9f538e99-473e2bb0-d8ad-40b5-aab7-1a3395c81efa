@@ -1,0 +1,37 @@
+services:
+  ogg-clip-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ogg-clip-api:1.0.0
+    container_name: ogg-clip-api
+    restart: unless-stopped
+    environment:
+      # Directory inside the container that holds the read-only recordings.
+      RECORDINGS_DIR: /data/recordings
+      HOST: 0.0.0.0
+      PORT: "8080"
+      ALT_PORT: "8000"
+      EXTRA_PORT: "5000"
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      MALLOC_ARENA_MAX: "2"
+    ports:
+      # 8080 is the canonical API port; 8000/5000 are common framework defaults.
+      - "8080:8080"
+      - "8000:8000"
+      - "5000:5000"
+    volumes:
+      # Read-only volume containing the Ogg Opus recordings.  Drop the
+      # task sample (e.g. radio-2h.ogg) into ./recordings before up, or
+      # override this mount with the harness-provided sample directory.
+      - ./recordings:/data/recordings:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3); sys.exit(0 if r.status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 5s
+      retries: 6

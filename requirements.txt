@@ -1,0 +1,5 @@
+# The service uses only the Python 3.11 standard library (http.server,
+# os, struct, ...).  There are intentionally no pip dependencies.
+#
+# Local run (no Docker needed):
+#   python3 -m app.server --dir ./recordings --port 8080

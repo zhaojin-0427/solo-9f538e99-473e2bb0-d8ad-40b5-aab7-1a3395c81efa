@@ -1,0 +1,132 @@
+{
+  "ok": true,
+  "metrics": {
+    "ffmpeg": "/tmp/solo-develop.W0fqwzYm/tools/ffmpeg",
+    "tail10_source_bytes_read": 725519,
+    "switch_source_bytes_read": 803257,
+    "server_vm_hwm_bytes": 23232512
+  },
+  "checks": [
+    {
+      "check": "server_start",
+      "ok": true,
+      "detail": "spawned pid=1954 @ http://127.0.0.1:47529"
+    },
+    {
+      "check": "health",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "check": "recordings_listing",
+      "ok": true,
+      "detail": "5 entries"
+    },
+    {
+      "check": "tail10_http",
+      "ok": true,
+      "detail": "HTTP 200 bytes=25055 samples_hdr=480000 source_read=725519 (0.692 MiB)"
+    },
+    {
+      "check": "tail10_read_budget_4mib",
+      "ok": true,
+      "detail": "725519 <= 4194304"
+    },
+    {
+      "check": "tail10_sample_count_header",
+      "ok": true,
+      "detail": "header samples=480000"
+    },
+    {
+      "check": "tail10_decoded_exact_480000",
+      "ok": true,
+      "detail": "decoded frames=480000",
+      "ffprobe": "{\n    \"programs\": [\n\n    ],\n    \"stream_groups\": [\n\n    ],\n    \"streams\": [\n        {\n            \"codec_name\": \"opus\",\n            \"sample_rate\": \"48000\",\n            \"channels\": 1,\n            \"initial_padding\": 3840\n        }\n    ]\n}\n"
+    },
+    {
+      "check": "tail10_rfc_opus_header",
+      "ok": true,
+      "detail": "codec=opus initial_padding=3840"
+    },
+    {
+      "check": "tail10_preroll_at_least_80ms",
+      "ok": true,
+      "detail": "initial_padding=3840"
+    },
+    {
+      "check": "switch_cut_http",
+      "ok": true,
+      "detail": "HTTP 200 read=803257"
+    },
+    {
+      "check": "switch_sample_count",
+      "ok": true,
+      "detail": "samples=960000"
+    },
+    {
+      "check": "switch_decoded_exact_960000",
+      "ok": true,
+      "detail": "decoded frames=960000"
+    },
+    {
+      "check": "mid_cut_decoded",
+      "ok": true,
+      "detail": "HTTP 200 samples=480000 read=792051"
+    },
+    {
+      "check": "mid_decoded_exact_480000",
+      "ok": true,
+      "detail": "decoded frames=480000"
+    },
+    {
+      "check": "422_crc_payload_corruption_offset_4469573",
+      "ok": true,
+      "detail": "range=[1065940,1085940] HTTP 422 code=bad_page offset=4469573 expected=4469573"
+    },
+    {
+      "check": "422_crc_field_corruption_offset_16739496",
+      "ok": true,
+      "detail": "range=[4460780,4480780] HTTP 422 code=bad_page offset=16739496 expected=16739496"
+    },
+    {
+      "check": "422_truncated_page_offset_22271688",
+      "ok": true,
+      "detail": "range=[7195000,7200000] HTTP 422 code=bad_page offset=22271688 expected=22271688"
+    },
+    {
+      "check": "clean_region_on_bad_sample",
+      "ok": true,
+      "detail": "HTTP 200 samples=480000 read=809727"
+    },
+    {
+      "check": "clean_region_decoded_exact_480000",
+      "ok": true,
+      "detail": "decoded frames=480000"
+    },
+    {
+      "check": "error_not_ogg",
+      "ok": true,
+      "detail": "HTTP 400 code=not_ogg"
+    },
+    {
+      "check": "error_missing_opus_head",
+      "ok": true,
+      "detail": "HTTP 400 code=missing_opus_head"
+    },
+    {
+      "check": "service_alive_after_errors",
+      "ok": true,
+      "detail": "follow-up clip HTTP 200"
+    },
+    {
+      "check": "concurrent_8_requests",
+      "ok": true,
+      "detail": "statuses=[200, 200, 200, 200, 200, 200, 200, 200]"
+    },
+    {
+      "check": "server_rss_peak_under_64mib",
+      "ok": true,
+      "detail": "VmHWM=23232512 (22.2 MiB)"
+    }
+  ]
+}
